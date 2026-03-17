@@ -15,7 +15,7 @@ public record PostResponse(
     public static PostResponse from(Post post) {
         return new PostResponse(
                 post.getId(),
-                post.getMember().getName(),
+                post.getMember() != null ? post.getMember().getName() : null,
                 post.getTitle(),
                 post.getContent(),
                 post.getViewCount(),

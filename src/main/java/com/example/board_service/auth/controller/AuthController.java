@@ -6,6 +6,7 @@ import com.example.board_service.auth.dto.SignUpRequest;
 import com.example.board_service.auth.service.AuthService;
 import com.example.board_service.common.exception.ApiResponse;
 import com.example.board_service.member.dto.MemberResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<MemberResponse>> signUp(
-            @RequestBody SignUpRequest request
+            @Valid @RequestBody SignUpRequest request
     ) {
         MemberResponse memberResponse = memberService.registerMember(request);
         return ResponseEntity
@@ -33,7 +34,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginResponse>> login(
-            @RequestBody LoginRequest request
+            @Valid @RequestBody LoginRequest request
     ) {
         LoginResponse loginResponse = memberService.loginMember(request);
         return ResponseEntity

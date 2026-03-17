@@ -1,5 +1,7 @@
 package com.example.board_service.common.filter;
 
+import com.example.board_service.common.exception.BusinessException;
+import com.example.board_service.common.exception.ErrorCode;
 import com.example.board_service.common.jwt.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -28,15 +30,30 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String header = request.getHeader("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
-            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "토큰이 없습니다");
+            sendError(response, "토큰이 없습니다", ErrorCode.TOKEN_NOT_FOUND.name());
             return;
         }
 
-        String token = header.replace("Bearer ", "");
-        Long memberId = jwtUtil.getMemberId(token);
+        try {
+            String token = header.replace("Bearer ", "");
+            Long memberId = jwtUtil.getMemberId(token);
+            request.setAttribute("memberId", memberId);
 
-        request.setAttribute("memberId", memberId);
+            filterChain.doFilter(request, response);
+        } catch (BusinessException e) {
+            sendError(response, e.getMessage(), e.getErrorCode().name());
+        }
+    }
 
-        filterChain.doFilter(request, response);
+    private void sendError(HttpServletResponse response, String message, String code)
+            throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json;charset=UTF-8");
+        response.getWriter().write(
+                String.format(
+                        "{\"success\":false,\"data\":null,\"message\":\"%s\",\"code\":\"%s\"}",
+                        message, code
+                )
+        );
     }
 }

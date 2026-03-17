@@ -12,7 +12,7 @@ public record PostListResponse(
     public static PostListResponse from(Post post) {
         return new PostListResponse(
                 post.getId(),
-                post.getMember().getName(),
+                post.getMember() != null ? post.getMember().getName() : null,
                 post.getTitle(),
                 post.getCreatedAt()
         );

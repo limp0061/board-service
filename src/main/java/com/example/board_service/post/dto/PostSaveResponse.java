@@ -13,7 +13,7 @@ public record PostSaveResponse(
     public static PostSaveResponse from(Post post) {
         return new PostSaveResponse(
                 post.getId(),
-                post.getMember().getName(),
+                post.getMember() != null ? post.getMember().getName() : null,
                 post.getTitle(),
                 post.getCreatedAt(),
                 post.getUpdatedAt()

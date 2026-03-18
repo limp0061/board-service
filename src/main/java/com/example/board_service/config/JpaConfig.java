@@ -1,4 +1,4 @@
-package com.example.board_service.common.config;
+package com.example.board_service.config;
 
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.persistence.EntityManager;

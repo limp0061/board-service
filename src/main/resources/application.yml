@@ -26,3 +26,20 @@ spring:
     token:
       access-expiration: 7200000
 
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  web:
+    resources:
+      static-locations: file:./uploads/
+
+file:
+  store-type: LOCAL
+  local:
+    upload-dir: ./uploads
+    base-url: /files
+
+server:
+  port: 8080

@@ -1,4 +1,4 @@
-package com.example.board_service.common.config;
+package com.example.board_service.config;
 
 import com.example.board_service.common.filter.JwtFilter;
 import lombok.RequiredArgsConstructor;

@@ -1,4 +1,4 @@
-package com.example.board_service.common.initializer;
+package com.example.board_service.initializer;
 
 import com.example.board_service.comment.domain.Comment;
 import com.example.board_service.comment.repository.CommentRepository;

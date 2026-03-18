@@ -16,7 +16,12 @@ public enum ErrorCode {
     MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 회원 입니다"),
     POST_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 게시글 입니다"),
     COMMENT_NOT_FOUND(HttpStatus.NOT_FOUND, "존재하지 않는 댓글입니다"),
-    NOT_MATCH_AUTHOR(HttpStatus.FORBIDDEN, "권한이 없습니다");
+    NOT_MATCH_AUTHOR(HttpStatus.FORBIDDEN, "권한이 없습니다"),
+    FILE_EMPTY(HttpStatus.BAD_REQUEST, "파일이 비어있습니다"),
+    INVALID_FILE_EXTENSION(HttpStatus.BAD_REQUEST, "허용되지 않은 파일 확장자 입니다"),
+    INVALID_FILE_NAME(HttpStatus.BAD_REQUEST, "잘못된 파일명입니다"),
+    FAILED_UPLOAD_FILE(HttpStatus.INTERNAL_SERVER_ERROR, "파일 저장에 실패하였습니다"),
+    FILE_SIZE_EXCEEDED(HttpStatus.BAD_REQUEST, "파일 크기가 초과되었습니다");
 
     private final HttpStatus httpStatus;
     private final String message;
